@@ -19,9 +19,10 @@ export function Footer() {
 
   return (
     <footer className="relative z-2 mt-auto border-t border-(--line) bg-(--page-bg)/70 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-310 flex-wrap justify-between gap-10 px-5 pb-10 pt-14 sm:px-7">
+      <div className="mx-auto max-w-310 px-5 pb-10 pt-14 sm:px-7">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-[minmax(0,2.6fr)_repeat(5,minmax(0,1fr))] lg:gap-x-8">
         {/* Brand block */}
-        <div className="max-w-[34ch]">
+        <div className="col-span-2 sm:col-span-3 lg:col-span-1">
           <div className="mb-3.5 flex items-center gap-2.5">
             <Image
               src="/brand/block_fuse_logo.png"
@@ -34,7 +35,7 @@ export function Footer() {
               {siteConfig.name}
             </span>
           </div>
-          <p className="mb-4 text-[13px] leading-relaxed text-(--dim)">
+          <p className="mb-4 max-w-[34ch] text-[13px] leading-relaxed text-(--dim)">
             {siteConfig.tagline}
           </p>
           <button
@@ -53,7 +54,7 @@ export function Footer() {
             <div className="mb-3 font-mono text-[9.5px] uppercase tracking-[0.18em] text-(--dim)">
               Follow us
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 lg:flex-nowrap lg:gap-1.5">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
@@ -77,9 +78,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Link columns */}
-        <div className="grid grid-cols-2 gap-x-12 gap-y-9 sm:grid-cols-3 lg:flex lg:flex-wrap lg:gap-x-14">
-          {COLUMNS.map((col) => (
+        {COLUMNS.map((col) => (
             <div key={col.title}>
               <div className="mb-4 font-mono text-[9.5px] uppercase tracking-[0.18em] text-(--dim)">
                 {col.title}
