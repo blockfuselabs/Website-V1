@@ -43,7 +43,7 @@ export const applyTracks: ApplyTrack[] = [
     id: "full-program",
     title: "Full-Program Bundle",
     duration: "12 months",
-    price: "₦250,000",
+    price: "₦300,000",
   },
   {
     id: "blockchain",

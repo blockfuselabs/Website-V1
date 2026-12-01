@@ -87,10 +87,10 @@ const TRACKS = [
   {
     key: 'full-program',
     name: 'Full-Program Bundle',
-    price: 250000,
+    price: 300000,
     duration: '12 months',
     description:
-      'All four core tracks in one bundle — twelve months covering Basic, Intermediate, Advanced, and Professional, and saving ₦150,000 versus enrolling in them separately.',
+      'All four core tracks in one bundle — twelve months covering Basic, Intermediate, Advanced, and Professional, and saving ₦100,000 versus enrolling in them separately.',
     curriculum: ['Basic Track', 'Intermediate Track', 'Advanced Track', 'Professional Track'],
     total_installments: 1,
   },
