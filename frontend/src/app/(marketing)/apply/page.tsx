@@ -10,7 +10,7 @@ import { EYEBROW } from "@/lib/styles";
 export const metadata: Metadata = {
   title: "Apply: Blockfuse Labs Academy",
   description:
-    "Choose a track, submit your application, and secure your seat. Tracks from ₦100,000, with Blockchain Engineering payable in two installments.",
+    "Choose a track, submit your application, and secure your seat. Tracks from ₦100,000; full AI & Software Engineering bundle ₦300,000, with Blockchain Engineering payable in two installments.",
 };
 
 const NOTICE =

@@ -72,6 +72,6 @@ export const applyFeesByTrack: Record<
  */
 export const applyFeesByGroup: Record<string, string> = {
   "ai-software-engineering":
-    "3 months per track · from ₦100,000 · 12-month bundle",
+    "3 months per track · from ₦100,000 · 12-month bundle ₦300,000",
   "blockchain-engineering": "6 months · ₦250,000 · 2 × ₦125,000",
 };
