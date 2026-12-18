@@ -116,6 +116,12 @@ function getTeamJson(timeoutMs = 12000): Promise<unknown> {
   });
 }
 
+/**
+ * Retired team members still present in the upstream API. Keep them out of the
+ * public roster and their profile URLs resolve to the normal not-found state.
+ */
+const HIDDEN_TEAM_IDS = new Set([3]); // Tukura Pishikeni, Adviser
+
 /** Updated text and social link for Peter's existing team profile. */
 const PETER_ADAAKU_PROFILE: Pick<TeamMember, "name" | "role" | "bio" | "social"> = {
   name: "Peter Adaaku Jr.",
@@ -163,6 +169,7 @@ export async function loadTeam(): Promise<TeamMember[]> {
     };
     if (Array.isArray(json.teams)) {
       return json.teams
+        .filter((member) => !HIDDEN_TEAM_IDS.has(member.id))
         .map(toMember)
         .filter((m) => m.name)
         .map(withPeterAdaakuProfile);
