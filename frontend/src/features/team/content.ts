@@ -117,15 +117,15 @@ function getTeamJson(timeoutMs = 12000): Promise<unknown> {
 }
 
 /**
- * Editorial profile content maintained in the website so the founder's current
- * bio and social links do not depend on the separate content API being updated.
- * The upstream team record still supplies the portrait and any links not
- * overridden here.
+ * Retired team members still present in the upstream API. Keep them out of the
+ * public roster and their profile URLs resolve to the normal not-found state.
  */
-const PETER_ADAAKU_PROFILE: TeamMember = {
+const HIDDEN_TEAM_IDS = new Set([3]); // Tukura Pishikeni, Adviser
+
+/** Updated text and social link for Peter's existing team profile. */
+const PETER_ADAAKU_PROFILE: Pick<TeamMember, "name" | "role" | "bio" | "social"> = {
   name: "Peter Adaaku Jr.",
   role: "Co-founder & CEO, Blockfuse Labs",
-  slug: "peter-adaaku-jr",
   bio: [
     "Peter Adaaku Jr., known in the technology community as Scar Face, is the Co-founder and CEO of Blockfuse Labs. Based in Jos, Nigeria, he leads the company’s work in engineering education, software delivery and product development. His focus is on helping African engineers develop the technical judgment and practical experience to build software people can rely on.",
     "Under his leadership, Blockfuse Labs has grown from a blockchain training initiative into an engineering company that trains developers, builds software and connects qualified engineers with employers. Through the Academy, learners build, test and deploy projects, get feedback from working engineers and learn to use AI tools while taking responsibility for the quality of their work. The Ethereum Foundation, Solana, Lisk and Base Blockchain have supported the Academy’s blockchain bootcamp cohorts so far.",
@@ -136,36 +136,31 @@ const PETER_ADAAKU_PROFILE: TeamMember = {
   },
 };
 
-function isPeterAdaaku(member: { name?: string; slug?: string }): boolean {
-  const name = member.name?.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  return name === "peter adaaku jr" || name === "peter adaaku junior";
-}
-
-function withPeterAdaakuProfile(team: TeamMember[]): TeamMember[] {
-  const peterIndex = team.findIndex(isPeterAdaaku);
-
-  if (peterIndex === -1) {
-    return [PETER_ADAAKU_PROFILE, ...team];
+function withPeterAdaakuProfile(member: TeamMember): TeamMember {
+  const name = member.name.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  if (
+    name !== "adaaku peter jr" &&
+    name !== "adaaku peter junior" &&
+    name !== "peter adaaku jr" &&
+    name !== "peter adaaku junior"
+  ) {
+    return member;
   }
 
-  return team.map((member, index) =>
-    index === peterIndex
-      ? {
-          ...member,
-          ...PETER_ADAAKU_PROFILE,
-          social: { ...member.social, ...PETER_ADAAKU_PROFILE.social },
-        }
-      : member,
-  );
+  return {
+    ...member,
+    ...PETER_ADAAKU_PROFILE,
+    social: { ...member.social, ...PETER_ADAAKU_PROFILE.social },
+  };
 }
 
-/** API roster with locally maintained editorial overrides for Peter Adaaku. */
+/** Fetch-only: roster comes from the team API, never a static fallback. */
 export async function loadTeam(): Promise<TeamMember[]> {
   if (!TEAM_API_URL) {
     console.error(
       "[team] BLOCKFUSE_API_BASE_URL is not set — add it to frontend/.env (see .env.example).",
     );
-    return [PETER_ADAAKU_PROFILE];
+    return [];
   }
   try {
     const json = (await getTeamJson()) as {
@@ -173,24 +168,23 @@ export async function loadTeam(): Promise<TeamMember[]> {
       teams?: BackendTeam[];
     };
     if (Array.isArray(json.teams)) {
-      const team = json.teams.map(toMember).filter((m) => m.name);
-      return withPeterAdaakuProfile(team);
+      return json.teams
+        .filter((member) => !HIDDEN_TEAM_IDS.has(member.id))
+        .map(toMember)
+        .filter((m) => m.name)
+        .map(withPeterAdaakuProfile);
     }
   } catch {
-    // API unreachable — retain the locally maintained founder profile.
+    // API unreachable — the page renders the empty state.
   }
-  return [PETER_ADAAKU_PROFILE];
+  return [];
 }
 
-/** Single member by current slug, preserving legacy profile URLs. */
+/** Single member by API slug (or name slug fallback). */
 export async function loadTeamMember(slug: string): Promise<TeamMember | null> {
   const team = await loadTeam();
   const wanted = slug.toLowerCase();
-  return (
-    team.find((m) => m.slug.toLowerCase() === wanted) ??
-    team.find((m) => slugify(m.name) === wanted) ??
-    null
-  );
+  return team.find((m) => m.slug.toLowerCase() === wanted) ?? null;
 }
 
 /** Used by static marketing blocks when live data is not available. */
