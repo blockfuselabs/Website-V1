@@ -10,6 +10,6 @@ The implementation is ready for local review. Before publishing:
 - Confirm the event photograph is approved for use and that the site assets depict the intended venue.
 - Run the backend database migration with `npm run migrate` from `backend`. Configure the existing database and Resend email settings.
 - Submit a test application, verify the confirmation email, inspect the record at `/admin/workshop` and open the CSV export. Verify a test report reaches only the designated complaint handlers.
-- Review the page on desktop and mobile before deploying. The public event URL is `/events/python-ai-workshop-2027`.
+- Review the page on desktop and mobile before deploying. The public event URL is `/community/events/python-ai-workshop-2027`.
 
 The workshop is a free community initiative independent of paid academy programmes. Do not add PSF sponsorship claims or branding without confirmed funding and permission.
