@@ -77,6 +77,7 @@ app.use('/api/events', require('./routes/event'));
 app.use('/api/contact', submissionLimiter, require('./routes/contact'));
 app.use('/api/applications', submissionLimiter, require('./routes/applications'));
 app.use('/api/hiring-requests', submissionLimiter, require('./routes/hire'));
+app.use('/api/python-workshop', submissionLimiter, require('./routes/pythonWorkshop'));
 app.use('/api/prodfest-registrations', submissionLimiter, require('./routes/prodfest'));
 app.use('/api/sponsorships', submissionLimiter, require('./routes/sponsor'));
 app.use('/api/opensource-applications', submissionLimiter, require('./routes/opensource'));
