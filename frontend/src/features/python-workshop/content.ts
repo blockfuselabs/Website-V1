@@ -1,4 +1,4 @@
-export const workshopPath = "/events/python-ai-workshop-2027";
+export const workshopPath = "/community/events/python-ai-workshop-2027";
 
 export type Mentor = {
   name: string;
