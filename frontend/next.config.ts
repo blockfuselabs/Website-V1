@@ -38,11 +38,6 @@ const nextConfig: NextConfig = {
       },
       { source: "/team", destination: "/about/team", permanent: true },
       { source: "/events", destination: "/community/events", permanent: true },
-      {
-        source: "/events/:slug",
-        destination: "/community/events/:slug",
-        permanent: true,
-      },
       { source: "/blog", destination: "/community/blog", permanent: true },
       {
         source: "/blog/:slug",

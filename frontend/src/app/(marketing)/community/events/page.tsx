@@ -246,6 +246,10 @@ export default async function EventsPage() {
           <ModalButton modal="prodfest">Register interest</ModalButton>
         </div>
 
+        <div className="grid gap-6 border-b border-(--line-strong) py-12 md:grid-cols-[1fr_auto] md:items-center">
+          <div><span className={EYEBROW}>Community workshop</span><h2 className="mt-3 text-3xl font-bold">Python &amp; Agentic AI Workshop 2027</h2><p className="mt-3 text-sm text-(--muted)">June 12–13, 2027 · Jos, Nigeria · Free</p></div>
+          <Link href="/events/python-ai-workshop-2027" className={BTN_SECONDARY}>Explore workshop →</Link>
+        </div>
         <div id="events" className="scroll-mt-28 pt-12">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div><span className={EYEBROW}>The community in action</span><h2 id="past-events" className="mt-3 scroll-mt-28 text-3xl font-bold">Past events</h2></div>

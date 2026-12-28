@@ -155,6 +155,7 @@ export default function AdminOverviewPage() {
   return (
     <div className="pb-16">
       <AdminHeader eyebrow="Admin" title="Overview">
+        <Link href="/admin/workshop" className={BTN_GHOST}>Python workshop</Link>
         <div className="flex items-center gap-3">
           {loading && (
             <span className="flex items-center gap-2 text-xs text-(--dim)">
